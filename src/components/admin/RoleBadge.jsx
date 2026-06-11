@@ -1,0 +1,17 @@
+const roleConfig = {
+  SUPERADMIN: { label: 'SUPERADMIN', bg: 'bg-purple-500/15', text: 'text-purple-400', border: 'border-purple-500/30' },
+  ADMIN: { label: 'ADMIN', bg: 'bg-red-500/15', text: 'text-red-400', border: 'border-red-500/30' },
+  OPERATOR: { label: 'OPERATOR', bg: 'bg-blue-500/15', text: 'text-blue-400', border: 'border-blue-500/30' },
+  RACER: { label: 'RACER', bg: 'bg-green-500/15', text: 'text-green-400', border: 'border-green-500/30' },
+  TEAM_MANAGER: { label: 'MANAGER', bg: 'bg-yellow-500/15', text: 'text-yellow-400', border: 'border-yellow-500/30' },
+  VIEWER: { label: 'VIEWER', bg: 'bg-gray-500/15', text: 'text-gray-400', border: 'border-gray-500/30' },
+};
+
+export default function RoleBadge({ role }) {
+  const config = roleConfig[role] || roleConfig.VIEWER;
+  return (
+    <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-display font-bold tracking-wider border ${config.bg} ${config.text} ${config.border}`}>
+      {config.label}
+    </span>
+  );
+}
